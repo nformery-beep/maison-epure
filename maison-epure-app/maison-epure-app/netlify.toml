@@ -1,0 +1,12 @@
+# Configuration Netlify — Maison Épure
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+# Les routes /api/* sont gérées par les fonctions serveur (déclarées via config.path)
+# Toutes les autres routes renvoient vers l'app (SPA mono-page)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
